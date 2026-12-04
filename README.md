@@ -22,7 +22,7 @@ This is a broad encyclopedic starting corpus, **not 100,000 independently resear
 
 ## Ingestion
 
-A GitHub Actions workflow runs hourly and can also be started manually:
+A GitHub Actions workflow runs every five minutes with a bounded batch of up to 100 MediaWiki API requests per language, and can also be started manually:
 
 1. Request up to 500 eligible article lead sections in each language.
 2. Skip disambiguation pages, non-main-namespace pages, and extracts shorter than 200 characters.
