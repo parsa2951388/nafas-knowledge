@@ -60,5 +60,10 @@
     "quality": "Unreviewed source excerpts; not primary-source verified."
   },
   "complete": false,
-  "updated_at": "2026-12-04T05:21:22Z"
+  "updated_at": "2026-12-04T05:21:22Z",
+  "dataset_type": "source_discovery_excerpts_only",
+  "is_complete_research": false,
+  "complete_research_records": 0,
+  "counts_toward_100k_complete_research_target": false,
+  "note": "These Wikipedia lead-section extracts are preliminary discovery material only. They are not complete research reports and must not be counted toward the 100,000-report target."
 }
