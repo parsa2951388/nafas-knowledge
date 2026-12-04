@@ -24,10 +24,11 @@
     }
   },
   "legacy_material": {
-    "records": 2432,
+    "main_branch_records_at_snapshot": 2432,
+    "snapshot_at": "2026-12-04T05:21:22Z",
     "type": "Wikipedia lead-section excerpts",
     "count_toward_target": false,
-    "note": "Retained as preliminary source-discovery material; not complete research reports."
+    "note": "Retained as preliminary source-discovery material; not complete research reports. One pre-existing run may still add excerpt material to the staging branch; it remains excluded from the complete-research target."
   },
   "quality_gate": {
     "distinct_sources_minimum": 5,
