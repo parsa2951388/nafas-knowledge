@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "target_total": 100000,
+  "target_per_language": 50000,
+  "languages": {
+    "en": {
+      "count": 0,
+      "next_shard": 1,
+      "continue": null,
+      "seen_page_ids": []
+    },
+    "fa": {
+      "count": 0,
+      "next_shard": 1,
+      "continue": null,
+      "seen_page_ids": []
+    }
+  },
+  "updated_at": "2026-12-04T00:00:00Z"
+}
