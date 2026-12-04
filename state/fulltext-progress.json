@@ -4,19 +4,40 @@
   "target_per_language": 50000,
   "languages": {
     "en": {
-      "count": 1,
-      "next_shard": 2,
-      "continue": null,
+      "count": 9,
+      "next_shard": 3,
+      "continue": {
+        "rncontinue": "0.889094565327|0.889164917241|64241072|0",
+        "continue": "-||"
+      },
       "seen_page_ids": [
+        "41712",
+        "58039",
+        "190846",
+        "204159",
+        "262637",
+        "458433",
+        "572761",
+        "1017740",
         "18675119"
       ]
     },
     "fa": {
-      "count": 0,
-      "next_shard": 1,
-      "continue": null,
-      "seen_page_ids": []
+      "count": 6,
+      "next_shard": 2,
+      "continue": {
+        "rncontinue": "0.983379932053|0.983865658074|6012098|0",
+        "continue": "-||"
+      },
+      "seen_page_ids": [
+        "805",
+        "24763",
+        "25424",
+        "29665",
+        "40339",
+        "164352"
+      ]
     }
   },
-  "updated_at": "2026-12-04T05:52:37Z"
+  "updated_at": "2026-12-04T05:55:51Z"
 }
