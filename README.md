@@ -70,3 +70,19 @@ The second command contacts Wikipedia; a successful unit-test run does not mean 
 ## Important distinction: excerpts are not complete research
 
 The existing `data/en/` and `data/fa/` shards contain Wikipedia article lead-section excerpts collected for source discovery. They are **not complete research reports**, have not been independently reviewed, and do **not** count toward the 100,000 complete-report target. See `research-manifest.json` for the authoritative complete-research count and `RESEARCH_STANDARD.md` for the acceptance criteria. The legacy excerpt-ingestion workflow is paused so these excerpts are not mistaken for finished research.
+
+
+## New full-text source-copy corpus (100,000 target)
+
+The repository now has a separate, resumable import for **full article plaintext**, distinct from the older lead-section excerpt dataset and from NAFAS-authored research reports.
+
+- Target: 50,000 English and 50,000 Persian Wikipedia articles.
+- Progress: [fulltext-manifest.json](fulltext-manifest.json) is authoritative; it begins at zero and is updated only after actual article records are written.
+- Importer: [scripts/ingest_full_wikipedia.py](scripts/ingest_full_wikipedia.py).
+- GitHub Actions: [Import 100k full-text Wikipedia articles](.github/workflows/ingest-fulltext.yml), scheduled every five minutes and resumable from the committed checkpoint.
+- Output: compressed JSONL shards under data/fulltext/en/ and data/fulltext/fa/.
+- Checkpoint: state/fulltext-progress.json.
+
+Each copied article keeps its page ID, exact revision ID and URL, revision history URL, author where available, retrieval time, and content hash. The importer retrieves the full plaintext extract, not only the lead/intro section, and does not apply an article-length truncation.
+
+**Important:** these are copied encyclopedia source articles, not 100,000 original research reports, systematic reviews, or fact-checked findings. Each page remains unreviewed and must retain its applicable attribution and share-alike notices. The old lead-section records and the full-text corpus have separate manifests and are not double-counted.
