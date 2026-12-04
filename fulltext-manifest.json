@@ -1,0 +1,38 @@
+{
+  "schema_version": 1,
+  "dataset": "NAFAS full-text Wikipedia source copies",
+  "dataset_type": "copied_source_articles",
+  "is_original_research": false,
+  "is_fact_checked": false,
+  "target_total": 100000,
+  "target_per_language": {
+    "en": 50000,
+    "fa": 50000
+  },
+  "records_ingested": 0,
+  "languages": {
+    "en": {
+      "target": 50000,
+      "ingested": 0,
+      "remaining": 50000
+    },
+    "fa": {
+      "target": 50000,
+      "ingested": 0,
+      "remaining": 50000
+    }
+  },
+  "shards": [],
+  "source_policy": {
+    "sources": [
+      "English Wikipedia",
+      "Persian Wikipedia"
+    ],
+    "content_type": "Full article plaintext extracted from official MediaWiki API",
+    "attribution": "Every record stores page URL, exact revision URL, history URL, page ID, revision ID and revision author where available.",
+    "content_license": "Wikipedia text is generally CC BY-SA 4.0; page-specific and legacy notices may also apply. Preserve attribution and share-alike terms.",
+    "quality": "Copied, unreviewed source material. Not independently fact-checked and not equivalent to original research."
+  },
+  "complete": false,
+  "updated_at": "2026-12-04T00:00:00Z"
+}
