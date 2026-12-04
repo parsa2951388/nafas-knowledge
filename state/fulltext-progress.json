@@ -6,11 +6,7 @@
     "en": {
       "count": 1,
       "next_shard": 2,
-      "continue": {
-        "excontinue": 10,
-        "grncontinue": "0.955279274291|0.955279274291|0|0",
-        "continue": "grncontinue||info|pageprops|revisions"
-      },
+      "continue": null,
       "seen_page_ids": [
         "18675119"
       ]
@@ -18,11 +14,7 @@
     "fa": {
       "count": 0,
       "next_shard": 1,
-      "continue": {
-        "excontinue": 10,
-        "grncontinue": "0.034464017577|0.034464017577|0|0",
-        "continue": "grncontinue||info|pageprops|revisions"
-      },
+      "continue": null,
       "seen_page_ids": []
     }
   },
