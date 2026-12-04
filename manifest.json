@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "dataset": "NAFAS Bilingual Encyclopedia Knowledge Base",
+  "target_records": 100000,
+  "records_ingested": 0,
+  "languages": {
+    "en": { "target": 50000, "ingested": 0, "remaining": 50000 },
+    "fa": { "target": 50000, "ingested": 0, "remaining": 50000 }
+  },
+  "shards": [],
+  "source_policy": {
+    "sources": ["English Wikipedia", "Persian Wikipedia"],
+    "content_type": "article lead-section extracts",
+    "attribution": "Every record includes article URL and revision-history URL.",
+    "content_license": "CC BY-SA 4.0 and GNU Free Documentation License (GFDL)",
+    "quality": "Unreviewed source excerpts; not primary-source verified."
+  },
+  "complete": false
+}
