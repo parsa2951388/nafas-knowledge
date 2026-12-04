@@ -8,13 +8,13 @@ on:
       - 'scripts/ingest_wikipedia.py'
       - 'tests/**'
   schedule:
-    - cron: "*/5 * * * *"
+    - cron: '*/15 * * * *'
   workflow_dispatch:
     inputs:
       per_language:
-        description: "Maximum new records per language in this run (up to 5000)"
+        description: 'Maximum new records per language in this run'
         required: false
-        default: "5000"
+        default: '5000'
         type: string
 
 permissions:
@@ -25,26 +25,26 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  ingest:
+  prepare:
     if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     timeout-minutes: 45
     steps:
-      - name: Check out knowledge repository
+      - name: Check out private working branch
         uses: actions/checkout@v6
         with:
-          ref: main
+          ref: staging/knowledge-100k
           fetch-depth: 0
 
       - name: Set up Python
         uses: actions/setup-python@v7
         with:
-          python-version: "3.13"
+          python-version: '3.13'
 
       - name: Run ingestion regression tests
         run: python -m unittest discover -s tests -v
 
-      - name: Fetch next English and Persian batches
+      - name: Collect source-attributed English and Persian records
         env:
           PER_LANGUAGE: ${{ github.event.inputs.per_language || '5000' }}
         run: >-
@@ -53,14 +53,27 @@ jobs:
           --target-per-language 50000
           --max-api-calls 100
 
-      - name: Commit new source-attributed shards
+      - name: Save prepared batch to staging branch
         run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           git add data state/progress.json manifest.json
           if ! git diff --cached --quiet; then
-            git commit -m "data: ingest next bilingual knowledge batch"
-            git push origin HEAD:main
+            git commit -m 'staging: prepare next bilingual knowledge batch'
+            git push origin HEAD:staging/knowledge-100k
           else
-            echo "No new records or progress changes to commit."
+            echo 'No new records or progress changes to save.'
+          fi
+
+      - name: Publish completed corpus to main in one merge
+        if: success()
+        run: |
+          if python -c "import json,sys; m=json.load(open('manifest.json', encoding='utf-8')); sys.exit(0 if m.get('complete') and m.get('records_ingested') == 100000 else 1)"; then
+            git fetch origin main staging/knowledge-100k
+            git checkout -B publish origin/main
+            git merge --no-ff origin/staging/knowledge-100k -m 'publish: complete 100k bilingual NAFAS knowledge corpus'
+            git push origin HEAD:main
+            echo 'Published the complete 100,000-record corpus to main.'
+          else
+            echo 'Corpus is still being prepared; main remains unchanged.'
           fi
