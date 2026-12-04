@@ -8,13 +8,13 @@ on:
       - 'scripts/ingest_wikipedia.py'
       - 'tests/**'
   schedule:
-    - cron: "17 * * * *"
+    - cron: "*/5 * * * *"
   workflow_dispatch:
     inputs:
       per_language:
-        description: "Maximum new records per language in this run"
+        description: "Maximum new records per language in this run (up to 5000)"
         required: false
-        default: "500"
+        default: "5000"
         type: string
 
 permissions:
@@ -28,7 +28,7 @@ jobs:
   ingest:
     if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
-    timeout-minutes: 25
+    timeout-minutes: 45
     steps:
       - name: Check out knowledge repository
         uses: actions/checkout@v6
@@ -46,12 +46,12 @@ jobs:
 
       - name: Fetch next English and Persian batches
         env:
-          PER_LANGUAGE: ${{ github.event.inputs.per_language || '500' }}
+          PER_LANGUAGE: ${{ github.event.inputs.per_language || '5000' }}
         run: >-
           python scripts/ingest_wikipedia.py
           --per-language "$PER_LANGUAGE"
           --target-per-language 50000
-          --max-api-calls 30
+          --max-api-calls 100
 
       - name: Commit new source-attributed shards
         run: |
