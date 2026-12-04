@@ -1,0 +1,60 @@
+name: Ingest NAFAS Knowledge
+
+on:
+  schedule:
+    - cron: "17 * * * *"
+  workflow_dispatch:
+    inputs:
+      per_language:
+        description: "Maximum new records per language in this run"
+        required: false
+        default: "500"
+        type: string
+
+permissions:
+  contents: write
+
+concurrency:
+  group: nafas-knowledge-ingest
+  cancel-in-progress: false
+
+jobs:
+  ingest:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - name: Check out knowledge repository
+        uses: actions/checkout@v6
+        with:
+          ref: main
+          fetch-depth: 0
+
+      - name: Set up Python
+        uses: actions/setup-python@v7
+        with:
+          python-version: "3.13"
+
+      - name: Run ingestion regression tests
+        run: python -m unittest discover -s tests -v
+
+      - name: Fetch next English and Persian batches
+        env:
+          PER_LANGUAGE: ${{ github.event.inputs.per_language || '500' }}
+        run: >-
+          python scripts/ingest_wikipedia.py
+          --per-language "$PER_LANGUAGE"
+          --target-per-language 50000
+          --max-api-calls 30
+
+      - name: Commit new source-attributed shards
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data state/progress.json manifest.json
+          if ! git diff --cached --quiet; then
+            git commit -m "data: ingest next bilingual knowledge batch"
+            git push origin HEAD:main
+          else
+            echo "No new records or progress changes to commit."
+          fi
