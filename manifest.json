@@ -2,17 +2,17 @@
   "schema_version": 1,
   "dataset": "NAFAS Bilingual Encyclopedia Knowledge Base",
   "target_records": 100000,
-  "records_ingested": 591,
+  "records_ingested": 2432,
   "languages": {
     "en": {
       "target": 50000,
-      "ingested": 356,
-      "remaining": 49644
+      "ingested": 1478,
+      "remaining": 48522
     },
     "fa": {
       "target": 50000,
-      "ingested": 235,
-      "remaining": 49765
+      "ingested": 954,
+      "remaining": 49046
     }
   },
   "shards": [
@@ -31,6 +31,22 @@
       "size_bytes": 444930,
       "first_id": "wiki:fa:302904:43376156",
       "last_id": "wiki:fa:6851110:unknown"
+    },
+    {
+      "path": "data/en/shard-000002.jsonl",
+      "language": "en",
+      "records": 1122,
+      "size_bytes": 1582076,
+      "first_id": "wiki:en:4876823:1383346270",
+      "last_id": "wiki:en:73442795:1377338256"
+    },
+    {
+      "path": "data/fa/shard-000002.jsonl",
+      "language": "fa",
+      "records": 719,
+      "size_bytes": 1327625,
+      "first_id": "wiki:fa:159216:44486468",
+      "last_id": "wiki:fa:6947339:43792129"
     }
   ],
   "source_policy": {
@@ -44,5 +60,5 @@
     "quality": "Unreviewed source excerpts; not primary-source verified."
   },
   "complete": false,
-  "updated_at": "2026-12-04T05:08:18Z"
+  "updated_at": "2026-12-04T05:21:22Z"
 }
