@@ -23,7 +23,7 @@ from urllib.request import Request, urlopen
 LANGUAGES = ("en", "fa")
 TARGET_PER_LANGUAGE = 50_000
 REQUEST_LIMIT = 50
-MIN_CHARS = 1000
+MIN_CHARS = 100
 USER_AGENT = (
     "NAFAS-Knowledge-Corpus/2.0 "
     "(https://github.com/parsa2951388/nafas-knowledge; "
@@ -263,11 +263,14 @@ def run(args) -> int:
 
         seen = set(str(x) for x in lang_state.get("seen_page_ids", []))
         added: list[dict] = []
+        candidate_count = 0
         continuation = lang_state.get("continue")
         for _ in range(args.requests_per_language):
             if len(added) >= min(args.max_records_per_language, remaining):
                 break
             pages, next_continuation = extract_pages(language, continuation, args.request_delay)
+            candidate_count += len(pages)
+            print(f"{language}: fetched {len(pages)} full-text page candidates")
             continuation = next_continuation
             for page in pages:
                 page_id = str(page.get("pageid", ""))
@@ -294,9 +297,9 @@ def run(args) -> int:
             lang_manifest["ingested"] = int(lang_manifest.get("ingested", 0)) + len(added)
             lang_manifest["remaining"] = max(0, TARGET_PER_LANGUAGE - lang_manifest["ingested"])
             any_change = True
-            print(f"{language}: added {len(added)} full articles ({shard['size_bytes']} compressed bytes)")
+            print(f"{language}: examined {candidate_count} candidates; added {len(added)} full articles ({shard['size_bytes']} compressed bytes)")
         else:
-            print(f"{language}: no eligible new articles in this batch")
+            print(f"{language}: examined {candidate_count} candidates; no eligible new articles in this batch")
 
     manifest["records_ingested"] = sum(int(manifest["languages"][l].get("ingested", 0)) for l in LANGUAGES)
     manifest["complete"] = manifest["records_ingested"] >= 100000

@@ -43,11 +43,11 @@ jobs:
 
       - name: Import full article text
         env:
-          REQUESTS_PER_LANGUAGE: "10"
+          REQUESTS_PER_LANGUAGE: "20"
         run: |
           python scripts/ingest_full_wikipedia.py \
             --requests-per-language "$REQUESTS_PER_LANGUAGE" \
-            --max-records-per-language 500 \
+            --max-records-per-language 1000 \
             --request-delay 1.25
 
       - name: Commit imported data and checkpoint
@@ -59,5 +59,7 @@ jobs:
             echo "No new source articles in this run."
           else
             git commit -m "data: import full-text Wikipedia article batch"
+            git fetch origin main
+            git rebase origin/main
             git push origin main
           fi
