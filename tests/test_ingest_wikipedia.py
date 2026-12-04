@@ -84,5 +84,5 @@ class BatchTests(unittest.TestCase):
         self.assertEqual(updated["continue"], {})
 
 
-if __name__ == "__main__":
+# Workflow bootstrap trigger: pipeline files are now committed on main.\n\nif __name__ == "__main__":
     unittest.main()
