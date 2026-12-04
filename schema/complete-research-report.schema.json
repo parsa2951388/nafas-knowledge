@@ -1,0 +1,315 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/parsa2951388/nafas-knowledge/blob/main/schema/complete-research-report.schema.json",
+  "title": "NAFAS Complete Research Report",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "id",
+    "title",
+    "language",
+    "domain",
+    "research_question",
+    "abstract",
+    "scope",
+    "methodology",
+    "sections",
+    "key_findings",
+    "limitations",
+    "conclusion",
+    "sources",
+    "quality"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "minLength": 8
+    },
+    "title": {
+      "type": "string",
+      "minLength": 8
+    },
+    "language": {
+      "enum": [
+        "en",
+        "fa"
+      ]
+    },
+    "domain": {
+      "type": "string",
+      "minLength": 2
+    },
+    "subdomain": {
+      "type": "string"
+    },
+    "research_question": {
+      "type": "string",
+      "minLength": 30
+    },
+    "abstract": {
+      "type": "string",
+      "minLength": 500
+    },
+    "scope": {
+      "type": "object",
+      "required": [
+        "included",
+        "excluded",
+        "relevant_period"
+      ],
+      "properties": {
+        "included": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 5
+          },
+          "minItems": 1
+        },
+        "excluded": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "relevant_period": {
+          "type": "string"
+        }
+      }
+    },
+    "methodology": {
+      "type": "object",
+      "required": [
+        "search_date",
+        "search_strategy",
+        "inclusion_criteria",
+        "exclusion_criteria",
+        "synthesis_method"
+      ],
+      "properties": {
+        "search_date": {
+          "type": "string",
+          "format": "date"
+        },
+        "search_strategy": {
+          "type": "string",
+          "minLength": 100
+        },
+        "inclusion_criteria": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 5
+          },
+          "minItems": 2
+        },
+        "exclusion_criteria": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 5
+          },
+          "minItems": 1
+        },
+        "synthesis_method": {
+          "type": "string",
+          "minLength": 100
+        }
+      }
+    },
+    "sections": {
+      "type": "array",
+      "minItems": 5,
+      "maxItems": 20,
+      "items": {
+        "type": "object",
+        "required": [
+          "heading",
+          "content",
+          "citation_ids"
+        ],
+        "properties": {
+          "heading": {
+            "type": "string",
+            "minLength": 4
+          },
+          "content": {
+            "type": "string",
+            "minLength": 500
+          },
+          "citation_ids": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "minItems": 1
+          }
+        }
+      }
+    },
+    "key_findings": {
+      "type": "array",
+      "minItems": 3,
+      "items": {
+        "type": "object",
+        "required": [
+          "claim",
+          "evidence_summary",
+          "citation_ids",
+          "confidence"
+        ],
+        "properties": {
+          "claim": {
+            "type": "string",
+            "minLength": 20
+          },
+          "evidence_summary": {
+            "type": "string",
+            "minLength": 50
+          },
+          "citation_ids": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "minItems": 1
+          },
+          "confidence": {
+            "enum": [
+              "high",
+              "medium",
+              "low",
+              "contested"
+            ]
+          }
+        }
+      }
+    },
+    "limitations": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 10
+      },
+      "minItems": 1
+    },
+    "disagreements": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "conclusion": {
+      "type": "string",
+      "minLength": 500
+    },
+    "sources": {
+      "type": "array",
+      "minItems": 5,
+      "items": {
+        "type": "object",
+        "required": [
+          "citation_id",
+          "title",
+          "publisher",
+          "url",
+          "source_type",
+          "accessed_at"
+        ],
+        "properties": {
+          "citation_id": {
+            "type": "string",
+            "minLength": 2
+          },
+          "title": {
+            "type": "string",
+            "minLength": 4
+          },
+          "authors": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "publisher": {
+            "type": "string",
+            "minLength": 2
+          },
+          "url": {
+            "type": "string",
+            "format": "uri"
+          },
+          "doi": {
+            "type": "string"
+          },
+          "publication_date": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "accessed_at": {
+            "type": "string",
+            "format": "date"
+          },
+          "source_type": {
+            "enum": [
+              "primary_research",
+              "official_dataset",
+              "government",
+              "intergovernmental",
+              "university",
+              "standards_body",
+              "official_documentation",
+              "systematic_review",
+              "scholarly_book",
+              "reference_work",
+              "other"
+            ]
+          },
+          "license": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "quality": {
+      "type": "object",
+      "required": [
+        "status",
+        "schema_validated",
+        "citations_checked",
+        "duplicate_checked",
+        "research_complete"
+      ],
+      "properties": {
+        "status": {
+          "enum": [
+            "draft",
+            "needs_revision",
+            "automatically_validated",
+            "human_reviewed"
+          ]
+        },
+        "schema_validated": {
+          "type": "boolean"
+        },
+        "citations_checked": {
+          "type": "boolean"
+        },
+        "duplicate_checked": {
+          "type": "boolean"
+        },
+        "research_complete": {
+          "const": true
+        },
+        "review_notes": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    }
+  }
+}
