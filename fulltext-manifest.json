@@ -9,12 +9,12 @@
     "en": 50000,
     "fa": 50000
   },
-  "records_ingested": 0,
+  "records_ingested": 1,
   "languages": {
     "en": {
       "target": 50000,
-      "ingested": 0,
-      "remaining": 50000
+      "ingested": 1,
+      "remaining": 49999
     },
     "fa": {
       "target": 50000,
@@ -22,7 +22,17 @@
       "remaining": 50000
     }
   },
-  "shards": [],
+  "shards": [
+    {
+      "path": "data/fulltext/en/shard-000001.jsonl.gz",
+      "language": "en",
+      "records": 1,
+      "size_bytes": 1342,
+      "sha256": "44f4ac0ce471a370dcbc236dc30ee9f0ad96df12030b0d0fb5266772dd0912be",
+      "first_id": "wiki-full:en:18675119:1389405618",
+      "last_id": "wiki-full:en:18675119:1389405618"
+    }
+  ],
   "source_policy": {
     "sources": [
       "English Wikipedia",
@@ -34,5 +44,5 @@
     "quality": "Copied, unreviewed source material. Not independently fact-checked and not equivalent to original research."
   },
   "complete": false,
-  "updated_at": "2026-12-04T00:00:00Z"
+  "updated_at": "2026-12-04T05:52:37Z"
 }
