@@ -113,7 +113,7 @@ def fetch_api(language: str, params: dict, timeout: int = 35) -> dict:
         "exchars": MAX_EXTRACT_CHARS,
         "inprop": "url",
         "rvprop": "ids",
-        "rvlimit": 1,
+        # Do not set rvlimit: MediaWiki rejects it for multi-page generator requests.
         "format": "json",
         "formatversion": 2,
         "maxlag": 5,
