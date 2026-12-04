@@ -2,18 +2,47 @@
   "schema_version": 1,
   "dataset": "NAFAS Bilingual Encyclopedia Knowledge Base",
   "target_records": 100000,
-  "records_ingested": 0,
+  "records_ingested": 591,
   "languages": {
-    "en": { "target": 50000, "ingested": 0, "remaining": 50000 },
-    "fa": { "target": 50000, "ingested": 0, "remaining": 50000 }
+    "en": {
+      "target": 50000,
+      "ingested": 356,
+      "remaining": 49644
+    },
+    "fa": {
+      "target": 50000,
+      "ingested": 235,
+      "remaining": 49765
+    }
   },
-  "shards": [],
+  "shards": [
+    {
+      "path": "data/en/shard-000001.jsonl",
+      "language": "en",
+      "records": 356,
+      "size_bytes": 494898,
+      "first_id": "wiki:en:1606544:1367780968",
+      "last_id": "wiki:en:83631574:unknown"
+    },
+    {
+      "path": "data/fa/shard-000001.jsonl",
+      "language": "fa",
+      "records": 235,
+      "size_bytes": 444930,
+      "first_id": "wiki:fa:302904:43376156",
+      "last_id": "wiki:fa:6851110:unknown"
+    }
+  ],
   "source_policy": {
-    "sources": ["English Wikipedia", "Persian Wikipedia"],
+    "sources": [
+      "English Wikipedia",
+      "Persian Wikipedia"
+    ],
     "content_type": "article lead-section extracts",
     "attribution": "Every record includes article URL and revision-history URL.",
     "content_license": "CC BY-SA 4.0 and GNU Free Documentation License (GFDL)",
     "quality": "Unreviewed source excerpts; not primary-source verified."
   },
-  "complete": false
+  "complete": false,
+  "updated_at": "2026-12-04T05:08:18Z"
 }
