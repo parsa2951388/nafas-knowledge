@@ -1,6 +1,14 @@
 name: Import 100k full-text Wikipedia articles
 
 on:
+  push:
+    branches:
+      - main
+    paths:
+      - ".github/workflows/ingest-fulltext.yml"
+      - "scripts/ingest_full_wikipedia.py"
+      - "schema/fulltext-record.schema.json"
+      - "tests/test_fulltext_import.py"
   schedule:
     - cron: "*/5 * * * *"
   workflow_dispatch:
