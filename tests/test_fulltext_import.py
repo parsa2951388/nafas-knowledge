@@ -4,7 +4,9 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from scripts.ingest_full_wikipedia import clean_text, make_record, write_gzip_shard
+from unittest.mock import patch
+
+from scripts.ingest_full_wikipedia import clean_text, extract_pages, make_record, write_gzip_shard
 
 
 class FullTextImportTests(unittest.TestCase):
@@ -52,6 +54,29 @@ class FullTextImportTests(unittest.TestCase):
             self.assertEqual(loaded["id"], record["id"])
             self.assertEqual(info["records"], 1)
             self.assertGreater(info["size_bytes"], 0)
+
+
+    @patch("scripts.ingest_full_wikipedia.request_json")
+    def test_fetches_random_batch_then_full_text_for_all_page_ids(self, mock_request):
+        pages = [self.sample_page(), {**self.sample_page(), "pageid": 789, "title": "Second article"}]
+        mock_request.side_effect = [
+            {
+                "query": {"random": [{"id": 123}, {"id": 789}]},
+                "continue": {"rncontinue": "cursor-1", "continue": "||"}
+            },
+            {"query": {"pages": pages}}
+        ]
+        fetched, continuation = extract_pages("en", None, 0)
+        self.assertEqual(len(fetched), 2)
+        self.assertEqual(continuation["rncontinue"], "cursor-1")
+        self.assertEqual(mock_request.call_count, 2)
+        random_params = mock_request.call_args_list[0].args[1]
+        detail_params = mock_request.call_args_list[1].args[1]
+        self.assertEqual(random_params["list"], "random")
+        self.assertEqual(random_params["rnlimit"], 50)
+        self.assertNotIn("generator", random_params)
+        self.assertEqual(detail_params["pageids"], "123|789")
+        self.assertNotIn("rvlimit", detail_params)
 
 
 if __name__ == "__main__":
