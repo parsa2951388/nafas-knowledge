@@ -1,0 +1,150 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/parsa2951388/nafas-knowledge/blob/main/schema/fulltext-record.schema.json",
+  "title": "NAFAS Full-text Encyclopedia Source Copy",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "id",
+    "record_type",
+    "language",
+    "title",
+    "topics",
+    "content",
+    "content_hash_sha256",
+    "source",
+    "retrieved_at",
+    "quality"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "record_type": {
+      "const": "encyclopedia_full_article_copy"
+    },
+    "language": {
+      "enum": [
+        "en",
+        "fa"
+      ]
+    },
+    "title": {
+      "type": "string",
+      "minLength": 1
+    },
+    "topics": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "minItems": 1
+    },
+    "content": {
+      "type": "string",
+      "minLength": 1000
+    },
+    "content_hash_sha256": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "source": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "publisher",
+        "project",
+        "language",
+        "page_id",
+        "revision_id",
+        "revision_url",
+        "attribution_url",
+        "license"
+      ],
+      "properties": {
+        "publisher": {
+          "const": "Wikipedia"
+        },
+        "project": {
+          "enum": [
+            "en.wikipedia.org",
+            "fa.wikipedia.org"
+          ]
+        },
+        "language": {
+          "enum": [
+            "en",
+            "fa"
+          ]
+        },
+        "page_id": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "revision_id": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "revision_timestamp": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "revision_author": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "url": {
+          "type": "string",
+          "format": "uri"
+        },
+        "exact_revision_url": {
+          "type": "string",
+          "format": "uri"
+        },
+        "attribution_url": {
+          "type": "string",
+          "format": "uri"
+        },
+        "license": {
+          "type": "string",
+          "minLength": 20
+        }
+      }
+    },
+    "retrieved_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "quality": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "status",
+        "method",
+        "human_review_required",
+        "note"
+      ],
+      "properties": {
+        "status": {
+          "const": "unreviewed"
+        },
+        "method": {
+          "type": "string",
+          "minLength": 10
+        },
+        "human_review_required": {
+          "const": true
+        },
+        "note": {
+          "type": "string",
+          "minLength": 10
+        }
+      }
+    }
+  }
+}
