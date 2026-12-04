@@ -1,0 +1,8 @@
+{
+  "schema_version": 1,
+  "target_per_language": 50000,
+  "languages": {
+    "en": { "count": 0, "next_shard": 1, "continue": {}, "recent_page_ids": [] },
+    "fa": { "count": 0, "next_shard": 1, "continue": {}, "recent_page_ids": [] }
+  }
+}
