@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "dataset": "NAFAS Complete Research Corpus",
+  "target_reports": 100000,
+  "publication_policy": "Prepare and validate all reports in staging; publish the complete release to main only after every report passes the completion gate.",
+  "counts": {
+    "prepared": 0,
+    "validated_complete": 0,
+    "published": 0,
+    "remaining_to_target": 100000,
+    "languages": {
+      "en": {
+        "target": 50000,
+        "prepared": 0,
+        "validated_complete": 0,
+        "published": 0
+      },
+      "fa": {
+        "target": 50000,
+        "prepared": 0,
+        "validated_complete": 0,
+        "published": 0
+      }
+    }
+  },
+  "legacy_material": {
+    "records": 2432,
+    "type": "Wikipedia lead-section excerpts",
+    "count_toward_target": false,
+    "note": "Retained as preliminary source-discovery material; not complete research reports."
+  },
+  "quality_gate": {
+    "distinct_sources_minimum": 5,
+    "substantive_sections_minimum": 5,
+    "primary_source_preference": true,
+    "claim_to_citation_mapping": true,
+    "methodology_required": true,
+    "limitations_required": true,
+    "duplicate_detection_required": true,
+    "schema_validation_required": true,
+    "url_validation_required": true
+  },
+  "updated_at": "2026-12-04"
+}
