@@ -1,0 +1,251 @@
+{
+  "schema_version": 1,
+  "catalog_name": "NAFAS Open Web and Public Knowledge Source Registry",
+  "catalog_language": "fa",
+  "created_at": "2026-12-04",
+  "branch": "corpus/open-web-sources",
+  "policy_file": "OPEN_WEB_CORPUS_POLICY_FA.md",
+  "important_counting_rule": "Registry entries, metadata, discovery excerpts, and downloaded raw records do not count as complete research reports.",
+  "sources": [
+    {
+      "id": "wikimedia_wikipedia_dumps",
+      "name": "Wikimedia Wikipedia database dumps",
+      "category": "encyclopedic_full_text",
+      "official_url": "https://dumps.wikimedia.org/",
+      "licensing_url": "https://foundation.wikimedia.org/wiki/Terms_of_Use/fa",
+      "license": "CC BY-SA 4.0 and/or GFDL depending on source content; imported content may have additional terms",
+      "allowed_ingestion": "Article text may be redistributed only with correct attribution, revision/history URLs, license notice, change disclosure, and share-alike compliance. Review per-page notices and exclude fair-use content.",
+      "exclusions": "Do not assume every media file or every imported passage has the same license.",
+      "languages": [
+        "multilingual"
+      ],
+      "priority": "A",
+      "status": "registered; existing NAFAS material consists of lead-section excerpts only"
+    },
+    {
+      "id": "wikidata",
+      "name": "Wikidata structured data",
+      "category": "structured_knowledge_graph",
+      "official_url": "https://www.wikidata.org/",
+      "licensing_url": "https://www.wikidata.org/wiki/Wikidata:Copyright",
+      "license": "CC0 for structured data",
+      "allowed_ingestion": "Structured statements and entity identifiers may be imported under CC0, preserving item IDs, references, qualifiers, ranks, and retrieval/version metadata.",
+      "exclusions": "Do not assume files, images, descriptions from external sources, or linked Wikipedia text inherit CC0.",
+      "languages": [
+        "multilingual"
+      ],
+      "priority": "A",
+      "status": "registered; bulk import not yet run"
+    },
+    {
+      "id": "openalex",
+      "name": "OpenAlex scholarly metadata",
+      "category": "scholarly_metadata",
+      "official_url": "https://openalex.org/",
+      "docs_url": "https://help.openalex.org/access/snapshot/",
+      "licensing_url": "https://openalex.org/transparency",
+      "license": "CC0 for OpenAlex data",
+      "allowed_ingestion": "Import metadata fields, IDs, authors, venues, institutions, topics, citation relationships, and metadata-generated classifications.",
+      "exclusions": "Do not treat metadata as permission to reproduce article PDFs or copyrighted abstracts. Do not mirror the multi-hundred-gigabyte snapshot into GitHub; query or selectively export.",
+      "languages": [
+        "multilingual"
+      ],
+      "priority": "A",
+      "status": "registered; selective metadata ingestion pending",
+      "size_note": "The September 2026 public snapshot documentation reports about 626 million records and roughly 745 GB compressed JSONL; use selective retrieval rather than copying the full snapshot to Git."
+    },
+    {
+      "id": "crossref_metadata",
+      "name": "Crossref REST API and bibliographic metadata",
+      "category": "scholarly_metadata",
+      "official_url": "https://api.crossref.org/",
+      "docs_url": "https://www.crossref.org/documentation/retrieve-metadata/rest-api/",
+      "licensing_url": "https://www.crossref.org/documentation/retrieve-metadata/",
+      "license": "Most bibliographic metadata are facts and reusable; Crossref-generated data are CC0; abstracts generally remain copyrighted by publisher or author",
+      "allowed_ingestion": "Import permitted bibliographic facts, DOI, title, author, publication date, journal, references, funding and identifiers. Keep source DOI and retrieval time.",
+      "exclusions": "Do not bulk-copy abstracts without a separate license check.",
+      "languages": [
+        "multilingual"
+      ],
+      "priority": "A",
+      "status": "registered; API ingestion pending"
+    },
+    {
+      "id": "world_bank_open_data",
+      "name": "World Bank Open Data",
+      "category": "statistics_and_development",
+      "official_url": "https://data.worldbank.org/",
+      "catalog_url": "https://datacatalog.worldbank.org/",
+      "licensing_url": "https://datacatalog.worldbank.org/public-licenses",
+      "license": "CC BY 4.0 is the default for World Bank-produced datasets; specific datasets may have different terms",
+      "allowed_ingestion": "Import datasets whose item-level license is verified; retain indicator IDs, units, geography, time range, source, attribution, and update date.",
+      "exclusions": "Third-party datasets and exceptions must be checked individually.",
+      "languages": [
+        "multilingual"
+      ],
+      "priority": "A",
+      "status": "registered; no records imported by this commit"
+    },
+    {
+      "id": "eurostat",
+      "name": "Eurostat statistics",
+      "category": "official_statistics",
+      "official_url": "https://ec.europa.eu/eurostat",
+      "data_api_url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/",
+      "licensing_url": "https://ec.europa.eu/eurostat/help/copyright-notice",
+      "license": "Reuse of statistical data and metadata is generally authorized with source acknowledgement; individual notices and third-party rights may apply",
+      "allowed_ingestion": "Import statistical tables and metadata with dataset codes, units, geo/time dimensions, update timestamps and source attribution.",
+      "exclusions": "Images, identifiable persons, third-party works and individually restricted materials require separate review.",
+      "languages": [
+        "multilingual"
+      ],
+      "priority": "A",
+      "status": "registered; no records imported by this commit"
+    },
+    {
+      "id": "noaa_nws",
+      "name": "NOAA / National Weather Service public information and datasets",
+      "category": "earth_science_and_weather",
+      "official_url": "https://www.noaa.gov/",
+      "api_url": "https://www.weather.gov/documentation/services-web-api",
+      "licensing_url": "https://www.weather.gov/disclaimer",
+      "license": "U.S. government NWS information is public domain unless specifically noted otherwise",
+      "allowed_ingestion": "Import data and text identified as government-produced; preserve observation time, issue time, station, units, provenance and acknowledgement where requested.",
+      "exclusions": "Exclude third-party data, imagery, maps or content whose separate license does not permit redistribution.",
+      "languages": [
+        "en"
+      ],
+      "priority": "A",
+      "status": "registered; no records imported by this commit"
+    },
+    {
+      "id": "project_gutenberg",
+      "name": "Project Gutenberg ebooks",
+      "category": "books_and_primary_texts",
+      "official_url": "https://www.gutenberg.org/",
+      "bulk_access_url": "https://www.gutenberg.org/MIRRORS.ALL",
+      "licensing_url": "https://www.gutenberg.org/policy/license.html",
+      "additional_terms_url": "https://www.gutenberg.org/policy/permission.html",
+      "license": "Per-ebook status; the vast majority are public domain in the United States, but some are distributed with specific copyright-holder permission",
+      "allowed_ingestion": "Import only individual works whose header and country-specific copyright status have been checked. Preserve any required Gutenberg license statement when redistributing under its trademark.",
+      "exclusions": "Do not assume U.S. public-domain status applies in every country. Do not automate bulk scraping from the main website; use authorized mirrors for bulk retrieval.",
+      "languages": [
+        "multilingual"
+      ],
+      "priority": "B",
+      "status": "registered; item-level rights review required"
+    },
+    {
+      "id": "openstax",
+      "name": "OpenStax textbooks",
+      "category": "educational_textbooks",
+      "official_url": "https://openstax.org/",
+      "licensing_url": "https://help.openstax.org/s/article/Licensing-information-of-OpenStax-textbooks",
+      "license": "CC BY-NC-SA 4.0",
+      "allowed_ingestion": "May be stored in a clearly separated non-commercial collection with title, author, attribution, source URL, license and share-alike notices.",
+      "exclusions": "Do not mix into a corpus represented as unrestricted for commercial use. Commercial reuse requires permission.",
+      "languages": [
+        "en"
+      ],
+      "priority": "C",
+      "status": "registered; isolated non-commercial collection only"
+    },
+    {
+      "id": "pmc_open_access_subset",
+      "name": "PubMed Central Open Access Subset",
+      "category": "biomedical_full_text",
+      "official_url": "https://pmc.ncbi.nlm.nih.gov/",
+      "bulk_access_url": "https://ftp.ncbi.nlm.nih.gov/pub/pmc/",
+      "licensing_url": "https://pmc.ncbi.nlm.nih.gov/tools/openftlist/",
+      "license": "Mixed; each article has its own license and rights statement",
+      "allowed_ingestion": "Use only the official Open Access Subset and only articles whose specific license permits the intended text mining, storage, and redistribution. Preserve article-level license metadata.",
+      "exclusions": "Do not bulk-download all PMC full text; many publishers do not permit it.",
+      "languages": [
+        "en"
+      ],
+      "priority": "B",
+      "status": "registered; per-article license filter required"
+    },
+    {
+      "id": "eu_open_data_portal",
+      "name": "European Data Portal / data.europa.eu",
+      "category": "open_government_data",
+      "official_url": "https://data.europa.eu/",
+      "legal_notice_url": "https://dataeuropa.gitlab.io/data-provider-manual/legal-notice/copyright/",
+      "license": "Portal metadata is CC0 to the extent possible; underlying datasets follow each provider's stated license",
+      "allowed_ingestion": "Import metadata under CC0; import individual dataset contents only after reading its provider license and restrictions.",
+      "exclusions": "No blanket license for all linked datasets, third-party content, logos, patents, or registered marks.",
+      "languages": [
+        "multilingual"
+      ],
+      "priority": "A",
+      "status": "registered; metadata-only harvesting can precede data imports"
+    },
+    {
+      "id": "common_crawl",
+      "name": "Common Crawl web archive and index",
+      "category": "web_discovery_and_archive",
+      "official_url": "https://commoncrawl.org/",
+      "access_url": "https://data.commoncrawl.org/",
+      "terms_url": "https://www.commoncrawl.org/terms-of-use",
+      "license": "No blanket content license for all crawled webpages; rights remain subject to each source and applicable law",
+      "allowed_ingestion": "Use crawl indexes and URL metadata for discovery, deduplication and source finding. Import a page's text only after checking that page's license and access conditions.",
+      "exclusions": "Free access to crawl files is not permission to republish every crawled page.",
+      "languages": [
+        "multilingual"
+      ],
+      "priority": "D",
+      "status": "registered; discovery-only until per-page rights review"
+    },
+    {
+      "id": "huggingface_datasets",
+      "name": "Hugging Face Datasets Hub",
+      "category": "dataset_discovery",
+      "official_url": "https://huggingface.co/datasets",
+      "license_policy": "Every dataset repository must be checked individually, including its license metadata and upstream source terms",
+      "license": "Varies by dataset; no platform-wide license for uploaded content",
+      "allowed_ingestion": "Import only datasets with explicit compatible licenses, verifiable source lineage, and permission to redistribute the actual data.",
+      "exclusions": "A repository's license tag alone may not establish rights for third-party or scraped content inside the dataset.",
+      "languages": [
+        "multilingual"
+      ],
+      "priority": "D",
+      "status": "registered; manual dataset and upstream review required"
+    },
+    {
+      "id": "nasa_media_and_data",
+      "name": "NASA public scientific data and media",
+      "category": "space_science_and_media",
+      "official_url": "https://data.nasa.gov/",
+      "licensing_url": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+      "license": "NASA content is generally not copyrighted in the United States, but exceptions, third-party works, identity/endorsement and trademark rules apply",
+      "allowed_ingestion": "Import clearly NASA-produced scientific data and media after checking item-level credit and usage notes.",
+      "exclusions": "NASA insignia, logotypes, identifiers, third-party imagery and partner content are not automatically public domain.",
+      "languages": [
+        "en"
+      ],
+      "priority": "B",
+      "status": "registered; item-level provenance check required"
+    }
+  ],
+  "ingestion_order": [
+    "Crossref facts-only metadata",
+    "Wikidata structured CC0 statements",
+    "OpenAlex selected metadata and citation graph",
+    "World Bank verified CC BY datasets",
+    "Eurostat and EU open-data metadata",
+    "NOAA/NWS eligible public-domain records",
+    "Wikimedia dumps with full attribution and share-alike handling",
+    "PMC Open Access Subset after item-license filtering",
+    "Project Gutenberg after territorial rights checks",
+    "OpenStax isolated non-commercial collection",
+    "Common Crawl and Hugging Face used first for discovery, not blanket text copying"
+  ],
+  "current_import_status": {
+    "sources_registered": 14,
+    "new_full_text_sources_imported_by_this_commit": 0,
+    "new_datasets_downloaded_by_this_commit": 0,
+    "complete_research_reports_added_by_this_commit": 0,
+    "note": "This commit records a legally filtered source registry and ingestion priorities. It does not claim that these upstream collections have already been downloaded."
+  }
+}
