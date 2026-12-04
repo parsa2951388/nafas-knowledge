@@ -65,3 +65,8 @@ python scripts/ingest_wikipedia.py --per-language 10 --target-per-language 50000
 ```
 
 The second command contacts Wikipedia; a successful unit-test run does not mean the external ingestion has run.
+
+
+## Important distinction: excerpts are not complete research
+
+The existing `data/en/` and `data/fa/` shards contain Wikipedia article lead-section excerpts collected for source discovery. They are **not complete research reports**, have not been independently reviewed, and do **not** count toward the 100,000 complete-report target. See `research-manifest.json` for the authoritative complete-research count and `RESEARCH_STANDARD.md` for the acceptance criteria. The legacy excerpt-ingestion workflow is paused so these excerpts are not mistaken for finished research.
