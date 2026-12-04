@@ -1,0 +1,43 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/parsa2951388/nafas-knowledge/blob/main/schema/knowledge-record.schema.json",
+  "title": "NAFAS Knowledge Record",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["id", "record_type", "language", "title", "topics", "content", "content_hash_sha256", "source", "retrieved_at", "quality"],
+  "properties": {
+    "id": { "type": "string", "minLength": 1 },
+    "record_type": { "const": "encyclopedia_lead" },
+    "language": { "enum": ["en", "fa"] },
+    "title": { "type": "string", "minLength": 1 },
+    "topics": { "type": "array", "items": { "type": "string" }, "minItems": 1 },
+    "content": { "type": "string", "minLength": 200, "maxLength": 6000 },
+    "content_hash_sha256": { "type": "string", "pattern": "^[a-f0-9]{64}$" },
+    "source": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["publisher", "language", "page_id", "revision_id", "url", "attribution_url", "license"],
+      "properties": {
+        "publisher": { "const": "Wikipedia" },
+        "language": { "enum": ["en", "fa"] },
+        "page_id": { "type": "integer", "minimum": 1 },
+        "revision_id": { "type": ["integer", "null"] },
+        "url": { "type": "string", "format": "uri" },
+        "attribution_url": { "type": "string", "format": "uri" },
+        "license": { "type": "string" }
+      }
+    },
+    "retrieved_at": { "type": "string", "format": "date-time" },
+    "quality": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["status", "method", "human_review_required", "note"],
+      "properties": {
+        "status": { "const": "unreviewed" },
+        "method": { "type": "string" },
+        "human_review_required": { "const": true },
+        "note": { "type": "string" }
+      }
+    }
+  }
+}
