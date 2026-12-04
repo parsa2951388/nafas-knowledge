@@ -58,9 +58,9 @@
         "language",
         "page_id",
         "revision_id",
-        "revision_url",
         "attribution_url",
-        "license"
+        "license",
+        "exact_revision_url"
       ],
       "properties": {
         "publisher": {
