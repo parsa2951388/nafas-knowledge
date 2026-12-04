@@ -1,24 +1,18 @@
 {
   "schema_version": 1,
-  "dataset": "NAFAS Complete Research Corpus",
+  "dataset": "NAFAS Persian Complete Research Corpus",
   "target_reports": 100000,
-  "publication_policy": "Prepare and validate all reports in staging; publish the complete release to main only after every report passes the completion gate.",
+  "publication_policy": "Prepare reports in a dedicated research branch. Publish only after source, citation, duplication, and completeness checks pass. Never count drafts, excerpts, abstracts, or title-only records.",
   "counts": {
-    "prepared": 0,
-    "validated_complete": 0,
+    "prepared": 1,
+    "validated_complete": 1,
     "published": 0,
-    "remaining_to_target": 100000,
+    "remaining_to_target": 99999,
     "languages": {
-      "en": {
-        "target": 50000,
-        "prepared": 0,
-        "validated_complete": 0,
-        "published": 0
-      },
       "fa": {
-        "target": 50000,
-        "prepared": 0,
-        "validated_complete": 0,
+        "target": 100000,
+        "prepared": 1,
+        "validated_complete": 1,
         "published": 0
       }
     }
@@ -28,7 +22,7 @@
     "snapshot_at": "2026-12-04T05:21:22Z",
     "type": "Wikipedia lead-section excerpts",
     "count_toward_target": false,
-    "note": "Retained as preliminary source-discovery material; not complete research reports. One pre-existing run may still add excerpt material to the staging branch; it remains excluded from the complete-research target."
+    "note": "Wikipedia lead-section excerpts are discovery material only and do not count as complete reports."
   },
   "quality_gate": {
     "distinct_sources_minimum": 5,
@@ -41,5 +35,21 @@
     "schema_validation_required": true,
     "url_validation_required": true
   },
-  "updated_at": "2026-12-04"
+  "updated_at": "2026-12-04",
+  "output_language": "fa",
+  "source_languages": [
+    "fa",
+    "en",
+    "other"
+  ],
+  "first_report": {
+    "id": "NAFAS-R000001-FA",
+    "title": "ارزیابی اعتبار ادعاهای علمی، بازتولیدپذیری و سنتز شواهد",
+    "local_file": "NAFAS_Research_000001_FA.txt",
+    "sha256": "8042370450ef6b36e1b8d186b37faee8d2eec5442e11a03c7588df19bd75b0f7",
+    "words": 3008,
+    "sources_listed": 7,
+    "sources_inspected_in_current_run": 6,
+    "status": "prepared_and_source_checked_not_published"
+  }
 }
