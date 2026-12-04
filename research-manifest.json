@@ -45,11 +45,17 @@
   "first_report": {
     "id": "NAFAS-R000001-FA",
     "title": "ارزیابی اعتبار ادعاهای علمی، بازتولیدپذیری و سنتز شواهد",
-    "local_file": "NAFAS_Research_000001_FA.txt",
-    "sha256": "8042370450ef6b36e1b8d186b37faee8d2eec5442e11a03c7588df19bd75b0f7",
-    "words": 3008,
+    "local_file": "reports/fa/NAFAS-R000001-FA.txt",
+    "structured_record": "reports/fa/NAFAS-R000001-FA.json",
+    "sha256": "7021cce9fe56db6e34b07908debf3ad5d57953474f1b79d6539eec346588955c",
+    "words": 3013,
     "sources_listed": 7,
-    "sources_inspected_in_current_run": 6,
-    "status": "prepared_and_source_checked_not_published"
+    "sources_inspected": 7,
+    "sections": 14,
+    "report_type": "narrative_methodological_synthesis",
+    "status": "prepared_and_automatically_validated_on_research_branch",
+    "peer_reviewed": false,
+    "systematic_review": false,
+    "meta_analysis": false
   }
 }
