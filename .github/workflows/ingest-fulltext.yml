@@ -12,11 +12,6 @@ on:
   schedule:
     - cron: "*/5 * * * *"
   workflow_dispatch:
-    inputs:
-      requests_per_language:
-        description: "MediaWiki requests per language (50 pages/request)"
-        required: false
-        default: "10"
 
 permissions:
   contents: write
@@ -48,7 +43,7 @@ jobs:
 
       - name: Import full article text
         env:
-          REQUESTS_PER_LANGUAGE: \${{ github.event.inputs.requests_per_language || '10' }}
+          REQUESTS_PER_LANGUAGE: "10"
         run: |
           python scripts/ingest_full_wikipedia.py \
             --requests-per-language "$REQUESTS_PER_LANGUAGE" \
