@@ -124,14 +124,36 @@ def initial_manifest():
     }
 
 
-def extract_pages(language: str, continuation: dict | None) -> tuple[list[dict], dict | None]:
+def extract_pages(language: str, continuation: dict | None, request_delay: float) -> tuple[list[dict], dict | None]:
     endpoint = f"https://{language}.wikipedia.org/w/api.php"
-    params = {
+    random_params = {
         "action": "query",
-        "generator": "random",
-        "grnnamespace": 0,
-        "grnfilterredir": "nonredirects",
-        "grnlimit": REQUEST_LIMIT,
+        "list": "random",
+        "rnnamespace": 0,
+        "rnfilterredir": "nonredirects",
+        "rnlimit": REQUEST_LIMIT,
+        "format": "json",
+        "formatversion": 2,
+        "maxlag": 5,
+    }
+    if continuation:
+        random_params.update(continuation)
+
+    listing = request_json(endpoint, random_params)
+    if "error" in listing:
+        raise RuntimeError(f"{language} Wikipedia random-list error: {listing['error']}")
+    random_pages = listing.get("query", {}).get("random", []) or []
+    page_ids = [str(item.get("id")) for item in random_pages if item.get("id")]
+    next_continuation = listing.get("continue")
+
+    if not page_ids:
+        return [], next_continuation
+
+    # Keep one delay between every pair of API calls.
+    time.sleep(request_delay)
+    details_params = {
+        "action": "query",
+        "pageids": "|".join(page_ids),
         "prop": "extracts|info|pageprops|revisions",
         "explaintext": 1,
         "inprop": "url",
@@ -140,14 +162,11 @@ def extract_pages(language: str, continuation: dict | None) -> tuple[list[dict],
         "formatversion": 2,
         "maxlag": 5,
     }
-    if continuation:
-        params.update(continuation)
-    result = request_json(endpoint, params)
-    if "error" in result:
-        raise RuntimeError(f"{language} Wikipedia API error: {result['error']}")
-    pages = result.get("query", {}).get("pages", []) or []
-    return pages, result.get("continue")
-
+    details = request_json(endpoint, details_params)
+    if "error" in details:
+        raise RuntimeError(f"{language} Wikipedia page-fetch error: {details['error']}")
+    pages = details.get("query", {}).get("pages", []) or []
+    return pages, next_continuation
 
 def make_record(language: str, page: dict, retrieved_at: str) -> dict | None:
     if not isinstance(page, dict) or page.get("ns", 0) != 0:
@@ -248,7 +267,7 @@ def run(args) -> int:
         for _ in range(args.requests_per_language):
             if len(added) >= min(args.max_records_per_language, remaining):
                 break
-            pages, next_continuation = extract_pages(language, continuation)
+            pages, next_continuation = extract_pages(language, continuation, args.request_delay)
             continuation = next_continuation
             for page in pages:
                 page_id = str(page.get("pageid", ""))
