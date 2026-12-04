@@ -1,6 +1,9 @@
 import importlib.util
+import io
 import pathlib
 import unittest
+from unittest.mock import patch
+from urllib.parse import parse_qs, urlsplit
 
 MODULE_PATH = pathlib.Path(__file__).parents[1] / "scripts" / "ingest_wikipedia.py"
 spec = importlib.util.spec_from_file_location("ingest_wikipedia", MODULE_PATH)
@@ -84,5 +87,18 @@ class BatchTests(unittest.TestCase):
         self.assertEqual(updated["continue"], {})
 
 
-# Workflow bootstrap trigger: pipeline files are now committed on main.\n\nif __name__ == "__main__":
+# Workflow bootstrap trigger: pipeline files are now committed on main.\n\n
+class ApiRequestTests(unittest.TestCase):
+    def test_multi_page_generator_request_does_not_set_rvlimit(self):
+        fake_response = io.BytesIO(b'{"query":{"pages":[]}}')
+        with patch.object(ingest, "urlopen", return_value=fake_response) as mocked:
+            ingest.fetch_api("en", {})
+        request = mocked.call_args.args[0]
+        query = parse_qs(urlsplit(request.full_url).query)
+        self.assertNotIn("rvlimit", query)
+        self.assertEqual(query["generator"], ["random"])
+        self.assertEqual(query["grnfilterredir"], ["nonredirects"])
+
+
+if __name__ == "__main__":
     unittest.main()
