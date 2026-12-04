@@ -57,5 +57,13 @@
     "peer_reviewed": false,
     "systematic_review": false,
     "meta_analysis": false
+  },
+  "requested_first_batch": {
+    "target": 1000,
+    "prepared": 1,
+    "validated_complete": 1,
+    "published": 0,
+    "remaining": 999,
+    "note": "The user's immediate 1,000-report request. Counts only complete, source-checked Persian reports; this is a subset of the long-term 100,000-report corpus."
   }
 }
