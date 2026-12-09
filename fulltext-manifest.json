@@ -9,17 +9,17 @@
     "en": 50000,
     "fa": 50000
   },
-  "records_ingested": 539,
+  "records_ingested": 578,
   "languages": {
     "en": {
       "target": 50000,
-      "ingested": 264,
-      "remaining": 49736
+      "ingested": 283,
+      "remaining": 49717
     },
     "fa": {
       "target": 50000,
-      "ingested": 275,
-      "remaining": 49725
+      "ingested": 295,
+      "remaining": 49705
     }
   },
   "shards": [
@@ -301,6 +301,24 @@
       "sha256": "06c5c5acd3e7bd2ff4070256f1b40a947d78e28aa8cb15bfde47a462ed0ed569",
       "first_id": "wiki-full:fa:57867:45153275",
       "last_id": "wiki-full:fa:349686:42406154"
+    },
+    {
+      "path": "data/fulltext/en/shard-000017.jsonl.gz",
+      "language": "en",
+      "records": 19,
+      "size_bytes": 95234,
+      "sha256": "f1112dbc55b78b0242cb8b641ad4565d14c23353a6fbc28bb0453666c6d2c78a",
+      "first_id": "wiki-full:en:44214:1386012228",
+      "last_id": "wiki-full:en:120677:1378789963"
+    },
+    {
+      "path": "data/fulltext/fa/shard-000016.jsonl.gz",
+      "language": "fa",
+      "records": 20,
+      "size_bytes": 54314,
+      "sha256": "fed2d61a5141ef6e3ebe3ffd073ccd0af0e523ac7802a1563bc7c44c73e47b4a",
+      "first_id": "wiki-full:fa:38746:35702606",
+      "last_id": "wiki-full:fa:230658:44490443"
     }
   ],
   "source_policy": {
@@ -314,5 +332,5 @@
     "quality": "Copied, unreviewed source material. Not independently fact-checked and not equivalent to original research."
   },
   "complete": false,
-  "updated_at": "2026-12-08T20:10:54Z"
+  "updated_at": "2026-12-09T04:50:08Z"
 }
